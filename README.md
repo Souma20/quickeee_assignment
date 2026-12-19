@@ -26,12 +26,16 @@ A responsive five-screen shopping flow for **kāru.**, a mock small-batch specia
 
 ## Getting started
 
+Make sure you are in the project root directory (the folder containing `package.json`, e.g. `quickeee_assignment`):
+
 ```bash
+git clone https://github.com/Souma20/quickeee_assignment.git
+cd quickeee_assignment
 npm install
 npm run dev
 ```
 
-Build for production:
+Build for production (also run from the project root):
 
 ```bash
 npm run build
