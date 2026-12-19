@@ -1,4 +1,4 @@
-import { Search, SlidersHorizontal, Sparkles, X } from 'lucide-react'
+import { ChevronDown, Search, SlidersHorizontal, Sparkles, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { EmptyState } from '../components/EmptyState'
 import { ProductCard } from '../components/ProductCard'
@@ -169,7 +169,7 @@ export function ProductListingPage() {
               Price
             </button>
 
-            <div className="flex-1 sm:flex-initial">
+            <div className="relative flex-1 sm:flex-initial">
               <label htmlFor="catalog-sort" className="sr-only">
                 Sort products
               </label>
@@ -177,13 +177,17 @@ export function ProductListingPage() {
                 id="catalog-sort"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="w-full sm:w-auto h-11 pl-4 pr-8 rounded-full border border-stone-border bg-paper text-sm font-medium text-espresso cursor-pointer"
+                className="w-full sm:w-auto h-11 pl-4 pr-10 rounded-full border border-stone-border bg-paper text-sm font-medium text-espresso cursor-pointer appearance-none"
               >
                 <option value="featured">Sort: Featured</option>
                 <option value="price-asc">Price: Low to high</option>
                 <option value="price-desc">Price: High to low</option>
                 <option value="discount-desc">Discount: Best first</option>
               </select>
+              <ChevronDown
+                className="w-4 h-4 text-muted absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
             </div>
           </div>
         </div>

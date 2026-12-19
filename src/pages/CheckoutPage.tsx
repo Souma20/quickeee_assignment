@@ -299,19 +299,21 @@ export function CheckoutPage() {
         <div className="lg:col-span-7 space-y-5">
           {/* 1. Delivery address */}
           <section className="rounded-3xl border border-stone-border bg-paper p-5" aria-label="Delivery address">
-            <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-stone-border">
-              <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-terracotta" aria-hidden="true" />
-                <h2 className="font-display text-lg font-bold text-espresso">Delivery address</h2>
+            <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-stone-border flex-wrap">
+              <div className="flex items-center gap-2 min-w-0">
+                <MapPin className="w-4 h-4 text-terracotta shrink-0" aria-hidden="true" />
+                <h2 className="font-display text-lg font-bold text-espresso whitespace-nowrap">
+                  Delivery address
+                </h2>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => {
                     setAddressModalMode('list')
                     setAddressModalOpen(true)
                   }}
-                  className="h-8 px-3 rounded-full border border-stone-border text-xs font-semibold text-espresso hover:border-espresso/40 cursor-pointer"
+                  className="h-8 px-3 rounded-full border border-stone-border text-xs font-semibold text-espresso hover:border-espresso/40 cursor-pointer whitespace-nowrap shrink-0"
                 >
                   Change
                 </button>
@@ -321,7 +323,7 @@ export function CheckoutPage() {
                     setAddressModalMode('add')
                     setAddressModalOpen(true)
                   }}
-                  className="h-8 px-3 rounded-full bg-cream border border-stone-border text-xs font-semibold text-espresso hover:border-espresso/40 cursor-pointer"
+                  className="h-8 px-3 rounded-full bg-cream border border-stone-border text-xs font-semibold text-espresso hover:border-espresso/40 cursor-pointer whitespace-nowrap shrink-0"
                 >
                   + Add new
                 </button>
@@ -426,7 +428,7 @@ export function CheckoutPage() {
                     >
                       {method === 'upi' && <span className="w-2 h-2 rounded-full bg-espresso" />}
                     </span>
-                    <Smartphone className="w-4.5 h-4.5 text-roast" aria-hidden="true" />
+                    <Smartphone className="w-4.5 h-4.5 text-roast shrink-0" aria-hidden="true" />
                     <div>
                       <p className="text-sm font-bold text-espresso">UPI</p>
                       <p className="text-xs text-muted">Google Pay, PhonePe, Paytm or any UPI ID</p>
@@ -458,14 +460,14 @@ export function CheckoutPage() {
                                 setUpiId(handle)
                               }
                             }}
-                            className={`flex flex-col items-center gap-1.5 py-2.5 px-2 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
+                            className={`flex flex-col items-center gap-1.5 py-2.5 px-1 sm:px-2 rounded-xl border text-[11px] sm:text-xs font-medium transition-colors cursor-pointer ${
                               isApp
                                 ? 'border-espresso bg-white text-espresso shadow-xs'
                                 : 'border-stone-border bg-white/60 text-roast hover:border-espresso/40'
                             }`}
                           >
                             <UpiAppBadge app={app} />
-                            <span className="truncate max-w-full">{app}</span>
+                            <span className="whitespace-nowrap">{app === 'Google Pay' ? 'GPay' : app}</span>
                           </button>
                         )
                       })}
@@ -526,13 +528,13 @@ export function CheckoutPage() {
                     >
                       {method === 'card' && <span className="w-2 h-2 rounded-full bg-espresso" />}
                     </span>
-                    <CreditCard className="w-4.5 h-4.5 text-roast" aria-hidden="true" />
+                    <CreditCard className="w-4.5 h-4.5 text-roast shrink-0" aria-hidden="true" />
                     <div>
                       <p className="text-sm font-bold text-espresso">Credit or debit card</p>
                       <p className="text-xs text-muted">Visa, Mastercard &amp; RuPay supported</p>
                     </div>
                   </div>
-                  <div className="hidden sm:flex items-center gap-1">
+                  <div className="hidden sm:flex items-center gap-1" aria-hidden="true">
                     <CardNetworkBadge network="Visa" />
                     <CardNetworkBadge network="RuPay" />
                   </div>
@@ -748,7 +750,7 @@ export function CheckoutPage() {
                         <span className="w-2 h-2 rounded-full bg-espresso" />
                       )}
                     </span>
-                    <Building2 className="w-4.5 h-4.5 text-roast" aria-hidden="true" />
+                    <Building2 className="w-4.5 h-4.5 text-roast shrink-0" aria-hidden="true" />
                     <div>
                       <p className="text-sm font-bold text-espresso">Net banking</p>
                       <p className="text-xs text-muted">All major Indian banks supported</p>
@@ -833,7 +835,7 @@ export function CheckoutPage() {
                     >
                       {method === 'cod' && <span className="w-2 h-2 rounded-full bg-espresso" />}
                     </span>
-                    <Banknote className="w-4.5 h-4.5 text-roast" aria-hidden="true" />
+                    <Banknote className="w-4.5 h-4.5 text-roast shrink-0" aria-hidden="true" />
                     <div>
                       <p className="text-sm font-bold text-espresso">Cash on delivery</p>
                       <p className="text-xs text-muted">
