@@ -18,7 +18,6 @@ import { AddressModal } from '../components/AddressModal'
 import { CardNetworkBadge, UpiAppBadge } from '../components/BrandMarks'
 import { EmptyState } from '../components/EmptyState'
 import { OrderSummaryCard } from '../components/OrderSummaryCard'
-import { StepProgress } from '../components/StepProgress'
 import { BANKS, DELIVERY_SLOTS, SAVED_CARDS } from '../data/checkout'
 import { PRODUCTS } from '../data/products'
 import { useStore } from '../store/StoreContext'
@@ -253,7 +252,6 @@ export function CheckoutPage() {
   if (bag.length === 0) {
     return (
       <div className="space-y-6">
-        <StepProgress current={4} />
         <EmptyState
           icon={Lock}
           title="Nothing to check out yet"
@@ -274,7 +272,6 @@ export function CheckoutPage() {
   return (
     <div className="space-y-6 pb-28 lg:pb-4">
       <div className="flex flex-col gap-3">
-        <StepProgress current={4} />
         <div className="flex items-end justify-between gap-4 flex-wrap">
           <div>
             <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-espresso">

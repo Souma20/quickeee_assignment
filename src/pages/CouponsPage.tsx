@@ -9,7 +9,6 @@ import {
 } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { StepProgress } from '../components/StepProgress'
 import { COUPONS, EXPIRED_COUPONS } from '../data/coupons'
 import { useStore } from '../store/StoreContext'
 import type { Coupon } from '../types/store'
@@ -263,7 +262,6 @@ export function CouponsPage() {
   return (
     <div className="space-y-6 max-w-3xl mx-auto">
       <div className="flex flex-col gap-3">
-        <StepProgress current={3} />
         <div className="flex items-end justify-between gap-4 flex-wrap">
           <div>
             <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-espresso">

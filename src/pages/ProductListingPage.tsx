@@ -3,7 +3,6 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { EmptyState } from '../components/EmptyState'
 import { ProductCard } from '../components/ProductCard'
 import { ProductSkeleton } from '../components/ProductSkeleton'
-import { StepProgress } from '../components/StepProgress'
 import { VariantSheet } from '../components/VariantSheet'
 import { CATEGORIES, PRODUCTS } from '../data/products'
 import type { Category, Product, SortOption } from '../types/store'
@@ -94,8 +93,6 @@ export function ProductListingPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-4">
-        <StepProgress current={1} />
-
         <div className="rounded-3xl bg-paper border border-stone-border p-5 sm:p-7 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <div className="max-w-xl">
             <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-terracotta-dark mb-2">

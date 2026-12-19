@@ -13,7 +13,6 @@ import {
 import { Link } from 'react-router-dom'
 import { EmptyState } from '../components/EmptyState'
 import { OrderSummaryCard } from '../components/OrderSummaryCard'
-import { StepProgress } from '../components/StepProgress'
 import { PRODUCTS } from '../data/products'
 import { useStore } from '../store/StoreContext'
 import { calcDiscountPercent, formatINR } from '../utils/format'
@@ -42,7 +41,6 @@ export function BagPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3">
-        <StepProgress current={2} />
         <div className="flex items-end justify-between gap-4 flex-wrap">
           <div>
             <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-espresso">

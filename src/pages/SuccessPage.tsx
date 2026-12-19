@@ -13,7 +13,6 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { EmptyState } from '../components/EmptyState'
 import { OrderSummaryCard } from '../components/OrderSummaryCard'
-import { StepProgress } from '../components/StepProgress'
 import { useStore } from '../store/StoreContext'
 import { formatDateTimeIST, formatDeliveryDate, formatINR } from '../utils/format'
 import { buildReceiptText, downloadReceipt } from '../utils/receipt'
@@ -37,7 +36,6 @@ export function SuccessPage() {
   if (paymentFailure) {
     return (
       <div className="space-y-6 max-w-xl mx-auto">
-        <StepProgress current={4} />
         <div className="rounded-3xl border border-terracotta/30 bg-paper p-7 sm:p-10 text-center shadow-xs">
           <div className="mx-auto w-16 h-16 rounded-full bg-terracotta-soft text-terracotta flex items-center justify-center mb-5">
             <AlertCircle className="w-8 h-8" aria-hidden="true" />
@@ -87,7 +85,6 @@ export function SuccessPage() {
   if (!lastOrder) {
     return (
       <div className="space-y-6">
-        <StepProgress current={5} />
         <EmptyState
           icon={ShoppingBag}
           title="No recent order yet"
@@ -129,10 +126,6 @@ export function SuccessPage() {
 
   return (
     <div className="space-y-6 max-w-3xl mx-auto">
-      <div className="no-print">
-        <StepProgress current={5} />
-      </div>
-
       {/* Hero confirmation banner */}
       <section className="relative overflow-hidden rounded-3xl border border-sage/30 bg-paper p-7 sm:p-10 text-center print-card">
         {/* Tasteful minimal confetti burst */}
