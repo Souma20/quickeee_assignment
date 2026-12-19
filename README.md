@@ -2,8 +2,6 @@
 
 A responsive five-screen shopping flow for **kāru.**, a mock small-batch specialty coffee and ceramic brewing store — built from browsing products all the way to a confirmed (mocked) payment.
 
-> **Disclaimer:** Everything is mocked locally. No real payment gateway is wired up, and no card details are stored or sent anywhere.
-
 ## Screens in the flow
 
 1. **Product listing (`/`)** — 13 products with matching studio photography, live search (`/` shortcut), category tabs, price range chips, sorting (Featured, Price low→high, Price high→low, Best discount), wishlist toggle, skeleton loader, empty state, and a responsive variant picker sheet/modal.
